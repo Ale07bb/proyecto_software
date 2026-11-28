@@ -1,0 +1,192 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 6281 >>
+stream
+BT
+/F1 7.5 Tf
+11 TL
+32 575 Td
+(====================================================================================================================================================) '
+(SIGFAR - FARMACIAS CORPORATIVAS "FARMACORP") '
+(LIBRO MAYOR GENERAL) '
+(Fecha de emision: 2026-11-20) '
+(====================================================================================================================================================) '
+(Codigo     | Cuenta                 | Fecha        | Comprobante        | Glosa                            | Debe          | Haber         | Saldo         ) '
+(-----------------------------------------------------------------------------------------------------------------------------------------------------------) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-01-02   | CT-2026-000001     | Aporte de capital de trabajo en  |      50000.00 |          0.00 |       50000.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CI-2026-000002     | Ingreso efectivo por venta       |          3.00 |          0.00 |       50003.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CE-2026-185400     | Reembolso efectivo a cliente     |          0.00 |          3.00 |       50000.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CI-2026-000003     | Ingreso efectivo por venta       |          3.00 |          0.00 |       50003.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CE-2026-344737     | Reembolso efectivo a cliente     |          0.00 |          3.00 |       50000.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CI-2026-000004     | Ingreso efectivo por venta       |          3.00 |          0.00 |       50003.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CE-2026-429325     | Reembolso efectivo a cliente     |          0.00 |          3.00 |       50000.00) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CI-2026-000005     | Ingreso efectivo por venta       |         18.50 |          0.00 |       50018.50) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-17   | CI-2026-096252     | Debe 5 decimales                 |        100.12 |          0.00 |       50118.62) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-18   | CI-2026-000008     | Ingreso efectivo por venta       |         12.50 |          0.00 |       50131.12) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-20   | CI-2026-000009     | Ingreso efectivo por venta       |          3.70 |          0.00 |       50134.82) '
+(1.1.1.01   | Caja Moneda Nacional   | 2026-11-20   | CI-2026-000010     | Ingreso efectivo por venta       |         12.50 |          0.00 |       50147.32) '
+(1.1.4.01   | Inventario de Medicame | 2026-01-02   | CT-2026-000001     | Inventario inicial de medicament |      31172.28 |          0.00 |       31172.28) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CI-2026-000002     | Descargo almacen por venta       |          0.00 |          1.80 |       31170.48) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CE-2026-185400     | Reingreso a almacen de lote      |          1.80 |          0.00 |       31172.28) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CI-2026-000003     | Descargo almacen por venta       |          0.00 |          1.80 |       31170.48) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CE-2026-344737     | Reingreso a almacen de lote      |          1.80 |          0.00 |       31172.28) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CI-2026-000004     | Descargo almacen por venta       |          0.00 |          1.80 |       31170.48) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CE-2026-429325     | Reingreso a almacen de lote      |          1.80 |          0.00 |       31172.28) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-17   | CI-2026-000005     | Descargo almacen por venta       |          0.00 |         10.00 |       31162.28) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-18   | CI-2026-000008     | Descargo almacen por venta       |          0.00 |          7.50 |       31154.78) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-20   | CI-2026-000009     | Descargo almacen por venta       |          0.00 |          2.22 |       31152.56) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-20   | CT-2026-157738     | Descargo almacen farmacos vencid |          0.00 |        707.50 |       30445.06) '
+(1.1.4.01   | Inventario de Medicame | 2026-11-20   | CI-2026-000010     | Descargo almacen por venta       |          0.00 |          7.50 |       30437.56) '
+(1.2.1.02   | Depreciacion Acumulada | 2026-11-20   | CT-2026-277149     | Depreciacion acumulada equipos \( |          0.00 |        958.33 |        -958.33) '
+(1.2.1.02   | Depreciacion Acumulada | 2026-11-20   | CT-2026-284733     | Depreciacion acumulada equipos \( |          0.00 |        958.33 |       -1916.66) '
+(1.2.1.02   | Depreciacion Acumulada | 2026-11-20   | CT-2026-288304     | Depreciacion acumulada equipos \( |          0.00 |        958.33 |       -2874.99) '
+(1.2.1.02   | Depreciacion Acumulada | 2026-11-20   | CT-2026-293124     | Depreciacion acumulada equipos \( |          0.00 |        958.33 |       -3833.32) '
+(1.2.1.02   | Depreciacion Acumulada | 2026-11-20   | CT-2026-300440     | Depreciacion acumulada equipos \( |          0.00 |       1166.67 |       -4999.99) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CI-2026-000002     | Debito Fiscal IVA 13%            |          0.00 |          0.39 |           0.39) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CE-2026-185400     | Reversion Debito Fiscal IVA 13%  |          0.39 |          0.00 |           0.00) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CI-2026-000003     | Debito Fiscal IVA 13%            |          0.00 |          0.39 |           0.39) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CE-2026-344737     | Reversion Debito Fiscal IVA 13%  |          0.39 |          0.00 |           0.00) '
+(====================================================================================================================================================) '
+(Pagina 1 de 3 | Fin del reporte - Documento oficial de contabilidad Ley 843) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 6276 >>
+stream
+BT
+/F1 7.5 Tf
+11 TL
+32 575 Td
+(====================================================================================================================================================) '
+(SIGFAR - FARMACIAS CORPORATIVAS "FARMACORP") '
+(LIBRO MAYOR GENERAL) '
+(Fecha de emision: 2026-11-20) '
+(====================================================================================================================================================) '
+(Codigo     | Cuenta                 | Fecha        | Comprobante        | Glosa                            | Debe          | Haber         | Saldo         ) '
+(-----------------------------------------------------------------------------------------------------------------------------------------------------------) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CI-2026-000004     | Debito Fiscal IVA 13%            |          0.00 |          0.39 |           0.39) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CE-2026-429325     | Reversion Debito Fiscal IVA 13%  |          0.39 |          0.00 |           0.00) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-17   | CI-2026-000005     | Debito Fiscal IVA 13%            |          0.00 |          2.41 |           2.41) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-18   | CI-2026-000008     | Debito Fiscal IVA 13%            |          0.00 |          1.63 |           4.04) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-20   | CI-2026-000009     | Debito Fiscal IVA 13%            |          0.00 |          0.48 |           4.52) '
+(2.1.3.01   | Debito Fiscal IVA      | 2026-11-20   | CI-2026-000010     | Debito Fiscal IVA 13%            |          0.00 |          1.63 |           6.15) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CI-2026-000002     | Pasivo fiscal IT 3%              |          0.00 |          0.09 |           0.09) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CE-2026-185400     | Reversion pasivo fiscal IT 3%    |          0.09 |          0.00 |           0.00) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CI-2026-000003     | Pasivo fiscal IT 3%              |          0.00 |          0.09 |           0.09) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CE-2026-344737     | Reversion pasivo fiscal IT 3%    |          0.09 |          0.00 |           0.00) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CI-2026-000004     | Pasivo fiscal IT 3%              |          0.00 |          0.09 |           0.09) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CE-2026-429325     | Reversion pasivo fiscal IT 3%    |          0.09 |          0.00 |           0.00) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-17   | CI-2026-000005     | Pasivo fiscal IT 3%              |          0.00 |          0.56 |           0.56) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-18   | CI-2026-000008     | Pasivo fiscal IT 3%              |          0.00 |          0.38 |           0.94) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-20   | CI-2026-000009     | Pasivo fiscal IT 3%              |          0.00 |          0.11 |           1.05) '
+(2.1.3.02   | Impuesto a las Transac | 2026-11-20   | CI-2026-000010     | Pasivo fiscal IT 3%              |          0.00 |          0.38 |           1.43) '
+(3.1.1.01   | Capital Social Aportad | 2026-01-02   | CT-2026-000001     | Capital social aportado por soci |          0.00 |      81172.28 |       81172.28) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CI-2026-000002     | Ingreso neto 87%                 |          0.00 |          2.61 |           2.61) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CE-2026-185400     | Reversion ingreso 87%            |          2.61 |          0.00 |           0.00) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CI-2026-000003     | Ingreso neto 87%                 |          0.00 |          2.61 |           2.61) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CE-2026-344737     | Reversion ingreso 87%            |          2.61 |          0.00 |           0.00) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CI-2026-000004     | Ingreso neto 87%                 |          0.00 |          2.61 |           2.61) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CE-2026-429325     | Reversion ingreso 87%            |          2.61 |          0.00 |           0.00) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CI-2026-000005     | Ingreso neto 87%                 |          0.00 |         16.09 |          16.09) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-17   | CI-2026-096252     | Haber 5 decimales                |          0.00 |        100.12 |         116.21) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-18   | CI-2026-000008     | Ingreso neto 87%                 |          0.00 |         10.87 |         127.08) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-20   | CI-2026-000009     | Ingreso neto 87%                 |          0.00 |          3.22 |         130.30) '
+(4.1.1.01   | Ventas de Medicamentos | 2026-11-20   | CI-2026-000010     | Ingreso neto 87%                 |          0.00 |         10.87 |         141.17) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CI-2026-000002     | Costo mercaderia despachada FEFO |          1.80 |          0.00 |           1.80) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CE-2026-185400     | Reversion costo de ventas        |          0.00 |          1.80 |           0.00) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CI-2026-000003     | Costo mercaderia despachada FEFO |          1.80 |          0.00 |           1.80) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CE-2026-344737     | Reversion costo de ventas        |          0.00 |          1.80 |           0.00) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CI-2026-000004     | Costo mercaderia despachada FEFO |          1.80 |          0.00 |           1.80) '
+(====================================================================================================================================================) '
+(Pagina 2 de 3 | Fin del reporte - Documento oficial de contabilidad Ley 843) '
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4881 >>
+stream
+BT
+/F1 7.5 Tf
+11 TL
+32 575 Td
+(====================================================================================================================================================) '
+(SIGFAR - FARMACIAS CORPORATIVAS "FARMACORP") '
+(LIBRO MAYOR GENERAL) '
+(Fecha de emision: 2026-11-20) '
+(====================================================================================================================================================) '
+(Codigo     | Cuenta                 | Fecha        | Comprobante        | Glosa                            | Debe          | Haber         | Saldo         ) '
+(-----------------------------------------------------------------------------------------------------------------------------------------------------------) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CE-2026-429325     | Reversion costo de ventas        |          0.00 |          1.80 |           0.00) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-17   | CI-2026-000005     | Costo mercaderia despachada FEFO |         10.00 |          0.00 |          10.00) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-18   | CI-2026-000008     | Costo mercaderia despachada FEFO |          7.50 |          0.00 |          17.50) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-20   | CI-2026-000009     | Costo mercaderia despachada FEFO |          2.22 |          0.00 |          19.72) '
+(5.1.1.01   | Costo de Ventas        | 2026-11-20   | CI-2026-000010     | Costo mercaderia despachada FEFO |          7.50 |          0.00 |          27.22) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CI-2026-000002     | Gasto IT 3%                      |          0.09 |          0.00 |           0.09) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CE-2026-185400     | Reversion gasto IT 3%            |          0.00 |          0.09 |           0.00) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CI-2026-000003     | Gasto IT 3%                      |          0.09 |          0.00 |           0.09) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CE-2026-344737     | Reversion gasto IT 3%            |          0.00 |          0.09 |           0.00) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CI-2026-000004     | Gasto IT 3%                      |          0.09 |          0.00 |           0.09) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CE-2026-429325     | Reversion gasto IT 3%            |          0.00 |          0.09 |           0.00) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-17   | CI-2026-000005     | Gasto IT 3%                      |          0.56 |          0.00 |           0.56) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-18   | CI-2026-000008     | Gasto IT 3%                      |          0.38 |          0.00 |           0.94) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-20   | CI-2026-000009     | Gasto IT 3%                      |          0.11 |          0.00 |           1.05) '
+(5.2.1.05   | Impuesto a las Transac | 2026-11-20   | CI-2026-000010     | Gasto IT 3%                      |          0.38 |          0.00 |           1.43) '
+(5.2.1.06   | Perdida por Mermas y C | 2026-11-20   | CT-2026-157738     | Baja y destruccion por caducidad |        707.50 |          0.00 |         707.50) '
+(5.2.1.07   | Depreciacion Equipos d | 2026-11-20   | CT-2026-277149     | Depreciacion mensual computacion |        958.33 |          0.00 |         958.33) '
+(5.2.1.07   | Depreciacion Equipos d | 2026-11-20   | CT-2026-284733     | Depreciacion mensual computacion |        958.33 |          0.00 |        1916.66) '
+(5.2.1.07   | Depreciacion Equipos d | 2026-11-20   | CT-2026-288304     | Depreciacion mensual computacion |        958.33 |          0.00 |        2874.99) '
+(5.2.1.07   | Depreciacion Equipos d | 2026-11-20   | CT-2026-293124     | Depreciacion mensual computacion |        958.33 |          0.00 |        3833.32) '
+(5.2.1.07   | Depreciacion Equipos d | 2026-11-20   | CT-2026-300440     | Depreciacion mensual computacion |       1166.67 |          0.00 |        4999.99) '
+(===========================================================================================================================================================) '
+(SUMAS IGUA |                        |              |                    |                                  |      87085.08 |      87085.08 |     1055637.27) '
+(===========================================================================================================================================================) '
+() '
+() '
+() '
+() '
+() '
+() '
+() '
+() '
+() '
+(====================================================================================================================================================) '
+(Pagina 3 de 3 | Fin del reporte - Documento oficial de contabilidad Ley 843) '
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000195 00000 n 
+0000000321 00000 n 
+0000006654 00000 n 
+0000006780 00000 n 
+0000013108 00000 n 
+0000013234 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+18167
+%%EOF

@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: #F6F7F6;
+    --surface: #FFFFFF;
+    --border-clean: #E8ECEB;
+    --sidebar-navy: #0F172A;
+    --primary-orange: #F97316;
+    --danger-crimson: #BA1A1A;
+    --fefo-green: #059669;
+    --fefo-amber: #D97706;
+    --fefo-red: #DC2626;
+    --fefo-expired: #7F1D1D;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Tokens canónicos del Sistema de Diseño (Clinical Nexus + PharmaLy) */
+.bg-canvas { background-color: #F6F7F6 !important; }
+.bg-surface { background-color: #FFFFFF !important; }
+.border-border-clean { border-color: #E8ECEB !important; }
+.bg-sidebar-navy { background-color: #0F172A !important; }
+.text-sidebar-navy { color: #0F172A !important; }
+.border-sidebar-navy { border-color: #0F172A !important; }
+.bg-primary-orange { background-color: #F97316 !important; }
+.text-primary-orange { color: #F97316 !important; }
+.border-primary-orange { border-color: #F97316 !important; }
+.bg-danger-crimson { background-color: #BA1A1A !important; }
+.text-danger-crimson { color: #BA1A1A !important; }
+.border-danger-crimson { border-color: #BA1A1A !important; }
+.bg-fefo-green { background-color: #059669 !important; }
+.bg-fefo-amber { background-color: #D97706 !important; }
+.bg-fefo-red { background-color: #DC2626 !important; }
+.bg-fefo-expired { background-color: #7F1D1D !important; }
+
+/* Botones de acción semánticos con contraste garantizado (Vacuna CB-15) */
+.bg-emerald-600 { background-color: #059669 !important; }
+.hover\:bg-emerald-700:hover { background-color: #047857 !important; }
+.text-emerald-600 { color: #059669 !important; }
+.btn-recibir-transferencia {
+  background-color: #059669 !important;
+  color: #FFFFFF !important;
+}
+.btn-recibir-transferencia:hover {
+  background-color: #047857 !important;
+}
+
+/* Píldora de estado ONLINE en TopHeader */
+.pill-online {
+  background-color: #ECFDF5 !important;
+  border-color: #A7F3D0 !important;
+  color: #047857 !important;
+}
+
+/* Acciones Rápidas con fondos pastel semánticos (Vacuna CB-05) */
+.qa-box-venta { background-color: #ECFDF5 !important; border-color: #A7F3D0 !important; color: #059669 !important; }
+.qa-box-recibir { background-color: #EFF6FF !important; border-color: #BFDBFE !important; color: #2563EB !important; }
+.qa-box-transferir { background-color: #EEF2FF !important; border-color: #C7D2FE !important; color: #4F46E5 !important; }
+.qa-box-alertas { background-color: #FEF2F2 !important; border-color: #FECACA !important; color: #DC2626 !important; }
+.qa-box-proveedores { background-color: #ECFEFF !important; border-color: #A5F3FC !important; color: #0891B2 !important; }
+.qa-box-reportes { background-color: #FAF5FF !important; border-color: #E9D5FF !important; color: #9333EA !important; }
+
+/* Accesibilidad (WCAG 2.1): foco siempre visible para navegacion por teclado. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Forzar renderizado de glifos Unicode como texto en navegadores basados en Chromium (evita emoji morado) */
+.glyph-text {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  font-variant-emoji: text !important;
+}
+
+/* Utilidad tipografica para alineacion tabular de montos y codigos */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estilos oficiales de impresión (window.print): ocultar shell, botones y mostrar documento a ancho completo */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body,
+  main,
+  #root {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Impresión nítida con contraste garantizado */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

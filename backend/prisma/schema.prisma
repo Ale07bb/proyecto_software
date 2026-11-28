@@ -1,0 +1,526 @@
+// SIGFAR - Esquema de datos (PostgreSQL 15).
+// Fuente: Diccionario de Datos del informe de IS (Tablas 4 a 13).
+// Los nombres de tabla y de columna coinciden con el diccionario (@@map / @map);
+// en TypeScript se usan nombres camelCase.
+// Entidades pendientes (se agregan por lote y al diccionario del informe):
+// NOTIFICACION, RESPALDO (Lote A7 en adelante).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Sucursal {
+  id        Int    @id @default(autoincrement()) @map("id_sucursal")
+  nombre    String @db.VarChar(100)
+  ciudad    String @db.VarChar(60)
+  direccion String @db.VarChar(200)
+  telefono  String @db.VarChar(20)
+  estado    String @default("ACTIVA") @db.VarChar(20)
+
+  usuarios Usuario[]
+  lotes    LoteMedicamento[]
+  ventas   Venta[]
+  asientos AsientoContable[]
+  accesos  RegistroAccesoBiometrico[]
+
+  movimientos           MovimientoInventario[]
+  alertas               Alerta[]
+  transferenciasOrigen  Transferencia[]        @relation("TransferenciaOrigen")
+  transferenciasDestino Transferencia[]        @relation("TransferenciaDestino")
+  ordenesCompra         OrdenCompra[]
+  notificaciones        Notificacion[]
+
+  @@map("SUCURSAL")
+}
+
+model Rol {
+  id          Int    @id @default(autoincrement()) @map("id_rol")
+  nombre      String @unique @map("nombre_rol") @db.VarChar(50)
+  descripcion String @db.VarChar(200)
+  permisos    String @default("[]") @map("permisos_json") @db.Text
+
+  usuarios Usuario[]
+
+  @@map("ROL")
+}
+
+model Usuario {
+  id           Int    @id @default(autoincrement()) @map("id_usuario")
+  rolId        Int    @map("id_rol")
+  sucursalId   Int    @map("id_sucursal")
+  nombre       String @map("nombre_completo") @db.VarChar(120)
+  email        String @unique @db.VarChar(120)
+  passwordHash String @map("password_hash") @db.VarChar(100)
+  estado       String @default("ACTIVO") @db.VarChar(20)
+
+  // Seguridad de acceso (lote A2)
+  intentosFallidos Int       @default(0) @map("intentos_fallidos")
+  bloqueadoHasta   DateTime? @map("bloqueado_hasta")
+  totpSecreto      String?   @map("totp_secreto") @db.VarChar(64)
+  totpActivo       Boolean   @default(false) @map("totp_activo")
+  creadoEn         DateTime  @default(now()) @map("creado_en")
+
+  rol      Rol                        @relation(fields: [rolId], references: [id])
+  sucursal Sucursal                   @relation(fields: [sucursalId], references: [id])
+  ventas   Venta[]
+  accesos  RegistroAccesoBiometrico[]
+  bitacora BitacoraAuditoria[]
+  asientos AsientoContable[]
+  credencialesBiometricas CredencialBiometrica[]
+  notificaciones          Notificacion[]
+  respaldos               Respaldo[]
+
+  @@map("USUARIO")
+}
+
+model Medicamento {
+  id                Int     @id @default(autoincrement()) @map("id_medicamento")
+  codigoBarras      String  @unique @map("codigo_barras") @db.VarChar(20)
+  nombreComercial   String  @map("nombre_comercial") @db.VarChar(120)
+  principioActivo   String  @map("principio_activo") @db.VarChar(120)
+  concentracion     String  @db.VarChar(40)
+  formaFarmaceutica String  @map("forma_farmaceutica") @db.VarChar(40)
+  precioVentaBase   Decimal @map("precio_venta_base") @db.Decimal(12, 2)
+  stockMinimo       Int     @default(0) @map("stock_minimo")
+
+  // Catalogo e inventario (lote A3)
+  puntoReorden      Int     @default(0) @map("punto_reorden")
+  registroSanitario String? @map("registro_sanitario") @db.VarChar(30)
+  estado            String  @default("ACTIVO") @db.VarChar(20) // baja logica: INACTIVO
+
+  lotes         LoteMedicamento[]
+  alertas       Alerta[]
+  itemsTransfer DetalleTransferencia[]
+  itemsOrden    DetalleOrdenCompra[]
+
+  @@map("MEDICAMENTO")
+}
+
+model LoteMedicamento {
+  id               Int      @id @default(autoincrement()) @map("id_lote")
+  medicamentoId    Int      @map("id_medicamento")
+  sucursalId       Int      @map("id_sucursal")
+  numeroLote       String   @map("numero_lote") @db.VarChar(40)
+  fechaFabricacion DateTime @map("fecha_fabricacion") @db.Date
+  fechaVencimiento DateTime @map("fecha_vencimiento") @db.Date
+  stockActual      Int      @default(0) @map("stock_actual")
+  costoUnitario    Decimal  @map("costo_unitario") @db.Decimal(12, 2)
+  // VIGENTE | CUARENTENA_BAJA (vencido: no se vende ni se transfiere)
+  estado           String   @default("VIGENTE") @map("estado_lote") @db.VarChar(20)
+  creadoEn         DateTime @default(now()) @map("creado_en")
+
+  medicamento Medicamento            @relation(fields: [medicamentoId], references: [id])
+  sucursal    Sucursal               @relation(fields: [sucursalId], references: [id])
+  detalles    DetalleVenta[]
+  movimientos MovimientoInventario[]
+  alertas     Alerta[]
+  enTransfer  TransferenciaLote[]
+
+  @@unique([medicamentoId, sucursalId, numeroLote])
+  @@index([medicamentoId, sucursalId, fechaVencimiento]) // acelera la seleccion FEFO
+  @@index([estado, fechaVencimiento, stockActual])
+  @@map("LOTE_MEDICAMENTO")
+}
+
+model Proveedor {
+  id             Int    @id @default(autoincrement()) @map("id_proveedor")
+  nit            String @unique @db.VarChar(20)
+  razonSocial    String @map("razon_social") @db.VarChar(150)
+  contactoNombre String @map("contacto_nombre") @db.VarChar(120)
+  telefono       String @db.VarChar(20)
+  email          String @db.VarChar(120)
+
+  // Compras (lote A4)
+  estado   String   @default("ACTIVO") @db.VarChar(20) // baja logica: INACTIVO
+  creadoEn DateTime @default(now()) @map("creado_en")
+
+  ordenes OrdenCompra[]
+
+  @@map("PROVEEDOR")
+}
+
+/// Orden de compra (RF-12): PENDIENTE -> PARCIAL -> RECIBIDA, o CANCELADA. El numero OC-AAAA-NNNNNN se deriva del id.
+model OrdenCompra {
+  id            Int       @id @default(autoincrement()) @map("id_orden")
+  proveedorId   Int       @map("id_proveedor")
+  sucursalId    Int       @map("id_sucursal") // donde llega la mercaderia
+  creadorId     Int       @map("id_creador")
+  estado        String    @default("PENDIENTE") @db.VarChar(15)
+  observacion   String?   @db.VarChar(200)
+  fechaCreacion DateTime  @default(now()) @map("fecha_creacion")
+  fechaCierre   DateTime? @map("fecha_cierre") // se llena al quedar RECIBIDA o CANCELADA
+
+  proveedor Proveedor            @relation(fields: [proveedorId], references: [id])
+  sucursal  Sucursal             @relation(fields: [sucursalId], references: [id])
+  items     DetalleOrdenCompra[]
+
+  @@index([estado, sucursalId])
+  @@index([proveedorId])
+  @@map("ORDEN_COMPRA")
+}
+
+model DetalleOrdenCompra {
+  id               Int     @id @default(autoincrement()) @map("id_detalle_orden")
+  ordenId          Int     @map("id_orden")
+  medicamentoId    Int     @map("id_medicamento")
+  cantidadPedida   Int     @map("cantidad_pedida")
+  cantidadRecibida Int     @default(0) @map("cantidad_recibida")
+  costoUnitario    Decimal @map("costo_unitario") @db.Decimal(12, 2)
+
+  orden       OrdenCompra @relation(fields: [ordenId], references: [id])
+  medicamento Medicamento @relation(fields: [medicamentoId], references: [id])
+
+  @@unique([ordenId, medicamentoId])
+  @@map("DETALLE_ORDEN_COMPRA")
+}
+
+model Venta {
+  id              Int      @id @default(autoincrement()) @map("id_venta")
+  usuarioId       Int      @map("id_usuario")
+  sucursalId      Int      @map("id_sucursal")
+  nroFactura      String   @unique @map("nro_factura") @db.VarChar(30)
+  fechaHora       DateTime @default(now()) @map("fecha_hora")
+  totalBruto      Decimal  @map("total_bruto") @db.Decimal(12, 2)
+  debitoFiscalIva Decimal  @map("debito_fiscal_iva") @db.Decimal(12, 2)
+  impuestoIt      Decimal  @map("impuesto_it") @db.Decimal(12, 2)
+  totalNeto       Decimal  @map("total_neto") @db.Decimal(12, 2)
+
+  // Punto de venta (lote A5)
+  estado          String    @default("COMPLETADA") @db.VarChar(15) // COMPLETADA | ANULADA
+  motivoAnulacion String?   @map("motivo_anulacion") @db.VarChar(200)
+  anuladaPor      Int?      @map("anulada_por")
+  fechaAnulacion  DateTime? @map("fecha_anulacion")
+
+  usuario  Usuario        @relation(fields: [usuarioId], references: [id])
+  sucursal Sucursal       @relation(fields: [sucursalId], references: [id])
+  detalles DetalleVenta[]
+
+  @@index([sucursalId, fechaHora])
+  @@map("VENTA")
+}
+
+model DetalleVenta {
+  id             Int     @id @default(autoincrement()) @map("id_detalle")
+  ventaId        Int     @map("id_venta")
+  loteId         Int     @map("id_lote")
+  cantidad       Int
+  precioUnitario Decimal @map("precio_unitario") @db.Decimal(12, 2)
+  subtotal       Decimal @db.Decimal(12, 2)
+
+  venta Venta           @relation(fields: [ventaId], references: [id])
+  lote  LoteMedicamento @relation(fields: [loteId], references: [id])
+
+  @@map("DETALLE_VENTA")
+}
+
+model GestionContable {
+  id          Int       @id @default(autoincrement()) @map("id_gestion")
+  anio        Int       @unique
+  fechaInicio DateTime  @map("fecha_inicio") @db.Date
+  fechaFin    DateTime  @map("fecha_fin") @db.Date
+  estado      String    @default("ABIERTA") @db.VarChar(20) // ABIERTA | CERRADA
+  fechaCierre DateTime? @map("fecha_cierre")
+  cerradaPor  Int?      @map("cerrada_por")
+
+  asientos     AsientoContable[]
+  presupuestos Presupuesto[]
+
+  @@map("GESTION_CONTABLE")
+}
+
+model CuentaContable {
+  id               Int      @id @default(autoincrement()) @map("id_cuenta")
+  codigo           String   @unique @db.VarChar(20)
+  nombre           String   @db.VarChar(120)
+  nivel            Int      // 1 a 5
+  tipo             String   @db.VarChar(20) // ACTIVO | PASIVO | PATRIMONIO | INGRESO | GASTO
+  padreId          Int?     @map("id_cuenta_padre")
+  aceptaMovimiento Boolean  @default(false) @map("acepta_movimiento") // true solo para cuentas imputables (nivel 5)
+  estado           String   @default("ACTIVA") @db.VarChar(20) // ACTIVA | INACTIVA
+  creadaEn         DateTime @default(now()) @map("creada_en")
+
+  padre           CuentaContable?  @relation("JerarquiaCuentas", fields: [padreId], references: [id])
+  hijas           CuentaContable[] @relation("JerarquiaCuentas")
+  detallesAsiento DetalleAsiento[]
+  presupuestos    Presupuesto[]
+
+  @@index([tipo, nivel])
+  @@map("CUENTA_CONTABLE")
+}
+
+model AsientoContable {
+  id             Int      @id @default(autoincrement()) @map("id_asiento")
+  sucursalId     Int      @map("id_sucursal")
+  gestionId      Int?     @map("id_gestion")
+  usuarioId      Int?     @map("id_usuario")
+  nroComprobante String   @unique @map("nro_comprobante") @db.VarChar(30)
+  fechaContable  DateTime @map("fecha_contable") @db.Date
+  tipo           String   @map("tipo_asiento") @db.VarChar(20) // INGRESO | EGRESO | TRASPASO
+  origen         String   @default("MANUAL") @db.VarChar(30)   // MANUAL | VENTA | COMPRA | ANULACION_VENTA | CIERRE
+  referenciaId   String?  @map("id_referencia") @db.VarChar(50)
+  glosa          String   @map("glosa_explicativa") @db.Text
+  totalDebe      Decimal  @map("total_debe") @db.Decimal(14, 2)
+  totalHaber     Decimal  @map("total_haber") @db.Decimal(14, 2)
+  estado         String   @default("VALIDO") @db.VarChar(20)   // VALIDO | ANULADO
+  creadoEn       DateTime @default(now()) @map("creado_en")
+
+  sucursal Sucursal         @relation(fields: [sucursalId], references: [id])
+  gestion  GestionContable? @relation(fields: [gestionId], references: [id])
+  usuario  Usuario?         @relation(fields: [usuarioId], references: [id])
+  detalles DetalleAsiento[]
+
+  @@index([sucursalId, fechaContable])
+  @@index([gestionId, fechaContable])
+  @@index([origen, referenciaId])
+  @@map("ASIENTO_CONTABLE")
+}
+
+model DetalleAsiento {
+  id         Int     @id @default(autoincrement()) @map("id_detalle_asiento")
+  asientoId  Int     @map("id_asiento")
+  cuentaId   Int     @map("id_cuenta")
+  debe       Decimal @default(0) @db.Decimal(14, 2)
+  haber      Decimal @default(0) @db.Decimal(14, 2)
+  glosaLinea String? @map("glosa_linea") @db.VarChar(200)
+
+  asiento AsientoContable @relation(fields: [asientoId], references: [id], onDelete: Restrict)
+  cuenta  CuentaContable  @relation(fields: [cuentaId], references: [id])
+
+  @@index([cuentaId])
+  @@index([asientoId])
+  @@map("DETALLE_ASIENTO")
+}
+
+model Presupuesto {
+  id                 Int      @id @default(autoincrement()) @map("id_presupuesto")
+  gestionId          Int      @map("id_gestion")
+  cuentaId           Int      @map("id_cuenta")
+  sucursalId         Int?     @map("id_sucursal")
+  periodo            String   @db.VarChar(20) // '2026' o '2026-01'
+  montoPresupuestado Decimal  @map("monto_presupuestado") @db.Decimal(14, 2)
+  creadoEn           DateTime @default(now()) @map("creado_en")
+
+  gestion GestionContable @relation(fields: [gestionId], references: [id])
+  cuenta  CuentaContable  @relation(fields: [cuentaId], references: [id])
+
+  @@unique([gestionId, cuentaId, periodo])
+  @@map("PRESUPUESTO")
+}
+
+/// Outbox confiable de eventos de negocio pendientes de registro contable.
+model EventoContablePendiente {
+  id           Int       @id @default(autoincrement()) @map("id_evento_contable")
+  tipoEvento   String    @map("tipo_evento") @db.VarChar(40) // compra.recibida | venta.confirmada | venta.anulada
+  origenId     String    @map("id_origen") @db.VarChar(40)   // 'orden:1', 'venta:2'
+  sucursalId   Int       @map("id_sucursal")
+  payload      Json      @map("payload_json")
+  estado       String    @default("PENDIENTE") @db.VarChar(20) // PENDIENTE | PROCESADO | ERROR
+  asientoId    Int?      @map("id_asiento")
+  errorDetalle String?   @map("error_detalle") @db.Text
+  creadoEn     DateTime  @default(now()) @map("creado_en")
+  procesadoEn  DateTime? @map("procesado_en")
+
+  @@index([estado, creadoEn])
+  @@index([tipoEvento, origenId])
+  @@map("EVENTO_CONTABLE_PENDIENTE")
+}
+
+model RegistroAccesoBiometrico {
+  id         Int      @id @default(autoincrement()) @map("id_acceso")
+  usuarioId  Int      @map("id_usuario")
+  sucursalId Int      @map("id_sucursal")
+  fechaHora  DateTime @default(now()) @map("fecha_hora_evento")
+  operacion  String   @map("tipo_operacion") @db.VarChar(30)
+  resultado  String   @map("resultado_autenticacion") @db.VarChar(20)
+
+  usuario  Usuario  @relation(fields: [usuarioId], references: [id])
+  sucursal Sucursal @relation(fields: [sucursalId], references: [id])
+
+  @@map("REGISTRO_ACCESO_BIOMETRICO")
+}
+
+/// Bitacora de auditoria INMUTABLE: un trigger de base de datos rechaza UPDATE y DELETE (RF-20, RNF-08).
+model BitacoraAuditoria {
+  id        BigInt   @id @default(autoincrement()) @map("id_bitacora")
+  fechaHora DateTime @default(now()) @map("fecha_hora_utc")
+  usuarioId Int?     @map("id_usuario")
+  ip        String?  @db.VarChar(45)
+  accion    String   @db.VarChar(50)
+  entidad   String   @db.VarChar(50)
+  entidadId String?  @map("id_entidad") @db.VarChar(40)
+  detalle   Json?
+  resultado String   @default("OK") @db.VarChar(10)
+
+  usuario Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@index([fechaHora])
+  @@index([usuarioId, fechaHora])
+  @@index([accion])
+  @@map("BITACORA_AUDITORIA")
+}
+
+/// Kardex: cada cambio de stock deja una linea. Inmutable (trigger de base de datos).
+model MovimientoInventario {
+  id              BigInt   @id @default(autoincrement()) @map("id_movimiento")
+  loteId          Int      @map("id_lote")
+  sucursalId      Int      @map("id_sucursal")
+  usuarioId       Int?     @map("id_usuario")
+  // RECEPCION | SALIDA_VENTA | TRANSFERENCIA_SALIDA | TRANSFERENCIA_ENTRADA | AJUSTE
+  tipo            String   @db.VarChar(30)
+  cantidad        Int // con signo: positivo entra, negativo sale
+  stockResultante Int      @map("stock_resultante")
+  referencia      String?  @db.VarChar(40)
+  motivo          String?  @db.VarChar(200)
+  fechaHora       DateTime @default(now()) @map("fecha_hora")
+
+  lote     LoteMedicamento @relation(fields: [loteId], references: [id])
+  sucursal Sucursal        @relation(fields: [sucursalId], references: [id])
+
+  @@index([loteId, fechaHora])
+  @@index([sucursalId, fechaHora])
+  @@map("MOVIMIENTO_INVENTARIO")
+}
+
+/// Transferencia entre sucursales: SOLICITADA -> APROBADA -> DESPACHADA -> RECEPCIONADA (CU-03).
+model Transferencia {
+  id                Int       @id @default(autoincrement()) @map("id_transferencia")
+  sucursalOrigenId  Int       @map("id_sucursal_origen")
+  sucursalDestinoId Int       @map("id_sucursal_destino")
+  estado            String    @default("SOLICITADA") @db.VarChar(20)
+  solicitanteId     Int       @map("id_solicitante")
+  aprobadorId       Int?      @map("id_aprobador")
+  despachadorId     Int?      @map("id_despachador")
+  receptorId        Int?      @map("id_receptor")
+  fechaSolicitud    DateTime  @default(now()) @map("fecha_solicitud")
+  fechaAprobacion   DateTime? @map("fecha_aprobacion")
+  fechaDespacho     DateTime? @map("fecha_despacho")
+  fechaRecepcion    DateTime? @map("fecha_recepcion")
+  /// Guia de Remision (obligatoria para despachar) y su firma digital HMAC-SHA256.
+  guiaRemision      String?   @unique @map("guia_remision") @db.VarChar(20)
+  guiaFirma         String?   @map("guia_firma") @db.VarChar(64)
+  observacion       String?   @db.VarChar(200)
+
+  origen  Sucursal               @relation("TransferenciaOrigen", fields: [sucursalOrigenId], references: [id])
+  destino Sucursal               @relation("TransferenciaDestino", fields: [sucursalDestinoId], references: [id])
+  items   DetalleTransferencia[]
+  lotes   TransferenciaLote[]
+
+  @@index([estado])
+  @@index([sucursalOrigenId, sucursalDestinoId])
+  @@map("TRANSFERENCIA")
+}
+
+model DetalleTransferencia {
+  id              Int @id @default(autoincrement()) @map("id_detalle_transf")
+  transferenciaId Int @map("id_transferencia")
+  medicamentoId   Int @map("id_medicamento")
+  cantidad        Int
+
+  transferencia Transferencia @relation(fields: [transferenciaId], references: [id])
+  medicamento   Medicamento   @relation(fields: [medicamentoId], references: [id])
+
+  @@map("DETALLE_TRANSFERENCIA")
+}
+
+/// Lotes que salieron en el despacho (copia de sus datos para crear el lote en el destino al recibir).
+model TransferenciaLote {
+  id               Int      @id @default(autoincrement()) @map("id_transf_lote")
+  transferenciaId  Int      @map("id_transferencia")
+  loteOrigenId     Int      @map("id_lote_origen")
+  medicamentoId    Int      @map("id_medicamento")
+  numeroLote       String   @map("numero_lote") @db.VarChar(40)
+  fechaFabricacion DateTime @map("fecha_fabricacion") @db.Date
+  fechaVencimiento DateTime @map("fecha_vencimiento") @db.Date
+  costoUnitario    Decimal  @map("costo_unitario") @db.Decimal(12, 2)
+  cantidad         Int
+
+  transferencia Transferencia   @relation(fields: [transferenciaId], references: [id])
+  loteOrigen    LoteMedicamento @relation(fields: [loteOrigenId], references: [id])
+
+  @@map("TRANSFERENCIA_LOTE")
+}
+
+/// Alertas de vencimiento y de stock bajo. `clave` evita duplicar una alerta abierta (indice unico parcial sobre ABIERTA y ATENDIDA, en la migracion).
+model Alerta {
+  id            Int       @id @default(autoincrement()) @map("id_alerta")
+  // VENCIMIENTO_PROXIMO | LOTE_VENCIDO | STOCK_BAJO
+  tipo          String    @db.VarChar(30)
+  nivel         String    @db.VarChar(10) // ROJO | AMARILLO
+  sucursalId    Int       @map("id_sucursal")
+  medicamentoId Int       @map("id_medicamento")
+  loteId        Int?      @map("id_lote")
+  mensaje       String    @db.VarChar(250)
+  clave         String    @db.VarChar(80)
+  estado        String    @default("ABIERTA") @db.VarChar(15) // ABIERTA | ATENDIDA | RESUELTA
+  creadaEn      DateTime  @default(now()) @map("creada_en")
+  cerradaEn     DateTime? @map("cerrada_en")
+  atendidaPor   Int?      @map("atendida_por")
+
+  sucursal    Sucursal         @relation(fields: [sucursalId], references: [id])
+  medicamento Medicamento      @relation(fields: [medicamentoId], references: [id])
+  lote        LoteMedicamento? @relation(fields: [loteId], references: [id])
+
+  @@index([estado, sucursalId])
+  @@map("ALERTA")
+}
+
+/// Notificaciones enviadas o simuladas (correo, SMS, push) asociadas a eventos o alertas (RF-05, W04 4.1).
+model Notificacion {
+  id         Int       @id @default(autoincrement()) @map("id_notificacion")
+  usuarioId  Int?      @map("id_usuario")
+  sucursalId Int?      @map("id_sucursal")
+  canal      String    @db.VarChar(20) // EMAIL | SMS | PUSH
+  destino    String    @db.VarChar(120)
+  asunto     String    @db.VarChar(150)
+  mensaje    String    @db.Text
+  estado     String    @default("ENVIADO") @db.VarChar(20) // ENVIADO | SIMULADO | ERROR
+  metadata   Json?     @map("metadata_json")
+  creadaEn   DateTime  @default(now()) @map("creada_en")
+
+  usuario  Usuario?  @relation(fields: [usuarioId], references: [id])
+  sucursal Sucursal? @relation(fields: [sucursalId], references: [id])
+
+  @@index([canal, estado])
+  @@index([creadaEn])
+  @@map("NOTIFICACION")
+}
+
+/// Registro de copias de seguridad (respaldos) con politica de retencion de 30 dias (RNF-05).
+model Respaldo {
+  id            Int       @id @default(autoincrement()) @map("id_respaldo")
+  archivo       String    @db.VarChar(120)
+  tamanioBytes  BigInt    @map("tamanio_bytes")
+  tipo          String    @default("COMPLETO") @db.VarChar(20) // COMPLETO | DIFERENCIAL
+  estado        String    @default("EXITOSO") @db.VarChar(20)  // EXITOSO | ERROR | RESTAURADO
+  checksum      String?   @db.VarChar(64)
+  creadoPor     Int?      @map("creado_por")
+  fechaCreacion DateTime  @default(now()) @map("fecha_creacion")
+  expiraEn      DateTime? @map("expira_en")
+
+  usuario Usuario? @relation(fields: [creadoPor], references: [id])
+
+  @@index([fechaCreacion])
+  @@map("RESPALDO")
+}
+
+/// Credencial biometrica WebAuthn / Sensor de huella para acceso a bodega de controlados (RF-19, CU-06, CP-07).
+model CredencialBiometrica {
+  id           Int       @id @default(autoincrement()) @map("id_credencial")
+  usuarioId    Int       @map("id_usuario")
+  credentialId String    @unique @map("credential_id") @db.VarChar(255)
+  publicKey    String    @map("public_key") @db.Text
+  counter      BigInt    @default(0)
+  dispositivo  String?   @db.VarChar(100)
+  creadaEn     DateTime  @default(now()) @map("creada_en")
+  ultimoUso    DateTime? @map("ultimo_uso")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@index([usuarioId])
+  @@map("CREDENCIAL_BIOMETRICA")
+}

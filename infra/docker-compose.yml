@@ -1,0 +1,56 @@
+# SIGFAR - Entorno de desarrollo. Uso (desde la carpeta sigfar/):
+#   docker compose -f infra/docker-compose.yml up -d db     <- solo la base de datos
+#   docker compose -f infra/docker-compose.yml up --build   <- todo
+# El proxy Nginx con TLS 1.3 se agrega en el lote A1 completo.
+name: sigfar
+
+services:
+  db:
+    image: postgres:15.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sigfar
+      POSTGRES_PASSWORD: sigfar_dev
+      POSTGRES_DB: sigfar
+    ports:
+      - '5432:5432'
+    volumes:
+      - sigfar_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sigfar -d sigfar']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://sigfar:sigfar_dev@db:5432/sigfar?schema=public
+      CORS_ORIGIN: http://localhost:8080
+      JWT_SECRET: ${JWT_SECRET:-sigfar_super_secret_jwt_key_2026_farmacorp_security}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - sigfar_logs:/app/logs
+      - sigfar_backups:/app/backups
+    ports:
+      - '3000:3000'
+
+  web:
+    build:
+      context: ../frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '8080:80'
+
+volumes:
+  sigfar_pgdata:
+  sigfar_logs:
+  sigfar_backups:
